@@ -1393,7 +1393,7 @@ def show_progress_matrix(df):
     # ======================================================
 
     st.markdown(
-        '<h3 class="matrix-title">Kekurangan GO s.d Des 2026</h3>',
+        '<h3 class="matrix-title">Kekurangan GO s.d Des 2027</h3>',
         unsafe_allow_html=True,
     )
 
