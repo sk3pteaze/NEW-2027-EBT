@@ -2,14 +2,14 @@
 # GOOGLE SHEETS
 # ==========================
 
-SPREADSHEET_ID = "1JXTu2SbWXHmcIDjovyIihlBp6IeP6N0_CDutUG4SbUs"
+SPREADSHEET_ID = "1IShj4ksSrzu0ZELsu8fw8iA6TlQBsD_QeWY7ZO6twD0"
 
 # ==========================
 # WORKSHEETS
 # ==========================
 
-MASTER_SHEET = "MASTER_COPY 2027"
-LOG_SHEET = "LOG"
+MASTER_SHEET = "COPY OF 2027"
+LOG_SHEET = "LOG 2027"
 SNAPSHOT_SHEET = "SNAPSHOT"
 SYNC_HISTORY_SHEET = "SYNC_HISTORY"
 MAPPING_WORKSHEET_NAME = "TAHAPAN MAPPING"
@@ -52,3 +52,16 @@ COLUMN_INDEX = {
     "LAST UPDATE BY": 16,
     "CREATED AT": 17
 }
+
+# ==========================
+# MAPPING LOCAM -> RLM
+# ==========================
+
+LOCAM_TO_RLM = {
+    "NAH": "MRI",
+    "WDY": "MRI",
+    "DIO": "ATN",
+    "AJN": "ATN",
+    "SMO": "ATN",
+}
+

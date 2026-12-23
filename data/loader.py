@@ -9,7 +9,9 @@ from config import (
     MASTER_SHEET,
     MAPPING_WORKSHEET_NAME,
     PROGRESS_SM,
-    PROGRESS_LOCAM_NEW
+    PROGRESS_LOCAM_NEW,
+    COLUMN,
+    LOCAM_TO_RLM
 )
 
 
@@ -176,7 +178,7 @@ def load_data():
 
         df["TAHAPAN"] = None
 
-        return df
+        return _attach_rlm_from_locam(df)
 
     # ======================================================
     # AMBIL DATA MAPPING
@@ -276,7 +278,41 @@ def load_data():
         .map(mapping)
     )
 
+    # ======================================================
+    # MAPPING LOCAM -> RLM (FALLBACK JIKA RLM KOSONG/HILANG)
+    # ======================================================
+
+    df = _attach_rlm_from_locam(df)
+
     return df
+
+
+# ==========================================================
+# HELPER MAPPING LOCAM -> RLM
+# ==========================================================
+
+def _attach_rlm_from_locam(df):
+
+    rlm_col = COLUMN.get("rlm", "RLM")
+    locam_col = COLUMN.get("locam", "LOCAM")
+
+    if rlm_col in df.columns or locam_col not in df.columns:
+        return df
+
+    locam_to_rlm_norm = {
+        str(k).strip().upper(): str(v).strip().upper()
+        for k, v in LOCAM_TO_RLM.items()
+    }
+
+    df = df.copy()
+    df[rlm_col] = (
+        normalize_value(df[locam_col])
+        .map(locam_to_rlm_norm)
+        .fillna("")
+    )
+
+    return df
+
 
 
 # ==========================================================
@@ -306,7 +342,7 @@ def load_progress_sm():
 
 # =========================================================
 # LOAD PROGRESS LOCAM NEW
-# ==========================================================
+# =========================================================
 
 @st.cache_data(ttl=300)
 def load_progress_locam_new():
